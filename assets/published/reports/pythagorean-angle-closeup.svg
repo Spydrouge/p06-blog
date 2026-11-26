@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 230" width="100%" role="img" aria-label="At one point on the square's straight outer edge, alpha, the 90-degree center gap, and beta lie on the inside side of the line. Alpha and beta are the right triangle's two acute angles and total 90 degrees; all three angles total 180 degrees.">
+<style>:root{color:#15191e} @media (prefers-color-scheme:dark){:root{color:#e6ecf3}}</style>
+<g stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+<path d="M34 68H406" fill="none"/>
+<path d="M220 68L100 158M220 68L310 188" fill="none"/>
+<path d="M220 68L178 68L160 113Z" fill="currentColor" fill-opacity=".08"/>
+<path d="M220 68L160 113L265 128Z" fill="#328db8" fill-opacity=".24"/>
+<path d="M220 68L265 128L262 68Z" fill="currentColor" fill-opacity=".08"/>
+<circle cx="220" cy="68" r="3.5" fill="currentColor"/>
+</g>
+<g fill="currentColor" font-family="sans-serif" font-size="16" text-anchor="middle">
+<text x="220" y="35">straight line · 180°</text><text x="201" y="85">α</text>
+<text x="220" y="108">90°</text><text x="241" y="85">β</text>
+<text x="220" y="218">angles on the inside side add to 180°</text>
+</g>
+</svg>

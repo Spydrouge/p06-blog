@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="100%" role="img" aria-label="Two area calculations for a square of side a plus b. First, length times width is a plus b times a plus b. Second, the square is divided into rectangles with areas a squared, ab, ab, and b squared, totaling a squared plus two ab plus b squared.">
+<style>:root{color:#15191e} @media (prefers-color-scheme:dark){:root{color:#e6ecf3}}</style>
+<g fill="currentColor" font-family="sans-serif" font-size="16" text-anchor="middle">
+<text x="155" y="25">One square: length × width</text>
+<text x="575" y="25">The same square: four rectangles</text>
+</g>
+<g stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+<rect x="80" y="72" width="150" height="150" fill="currentColor" fill-opacity=".08"/>
+<path d="M80 58H230M80 53V63M230 53V63M65 72V222M60 72H70M60 222H70" fill="none"/>
+<rect x="500" y="72" width="90" height="90" fill="currentColor" fill-opacity=".08"/>
+<rect x="590" y="72" width="60" height="90" fill="#328db8" fill-opacity=".24"/>
+<rect x="500" y="162" width="90" height="60" fill="#328db8" fill-opacity=".24"/>
+<rect x="590" y="162" width="60" height="60" fill="currentColor" fill-opacity=".08"/>
+<path d="M500 58H650M500 53V63M590 53V63M650 53V63M485 72V222M480 72H490M480 162H490M480 222H490" fill="none"/>
+</g>
+<g fill="currentColor" font-family="sans-serif" font-size="16" text-anchor="middle">
+<text x="155" y="50">a + b</text><text x="45" y="149" transform="rotate(-90 45 149)">a + b</text>
+<text x="545" y="50">a</text><text x="620" y="50">b</text>
+<text x="465" y="120" transform="rotate(-90 465 120)">a</text><text x="465" y="199" transform="rotate(-90 465 199)">b</text>
+<text x="545" y="122">a²</text><text x="620" y="122">ab</text><text x="545" y="198">ab</text><text x="620" y="198">b²</text>
+<text x="155" y="259">Area = length × width</text><text x="155" y="283">= (a + b) × (a + b)</text><text x="155" y="307">= (a + b)²</text>
+<text x="575" y="259">a² + ab + ab + b²</text><text x="575" y="283">= a² + 2ab + b²</text>
+</g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 360" width="100%" role="img" aria-label="Four right triangles with legs a and b fill a large square of side a plus b. Their hypotenuses form a center square of side c.">
+<style>:root{color:#15191e} @media (prefers-color-scheme:dark){:root{color:#e6ecf3}}</style>
+<g stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+<path d="M80 35H340V295H80Z" fill="none"/>
+<path d="M80 35H230L80 145Z" fill="currentColor" fill-opacity=".08"/>
+<path d="M340 35V185L230 35Z" fill="currentColor" fill-opacity=".08"/>
+<path d="M340 295H190L340 185Z" fill="currentColor" fill-opacity=".08"/>
+<path d="M80 295V145L190 295Z" fill="currentColor" fill-opacity=".08"/>
+<path d="M230 35L340 185L190 295L80 145Z" fill="#328db8" fill-opacity=".24"/>
+<path d="M80 47H92V35" fill="none"/>
+</g>
+<g fill="currentColor" font-family="sans-serif" font-size="16" text-anchor="middle">
+<text x="155" y="27">a</text><text x="64" y="92">b</text><text x="161" y="106">c</text>
+<text x="210" y="172">c²</text><text x="118" y="70">½ab</text><text x="352" y="170" text-anchor="start">×4</text>
+<text x="210" y="324">a + b</text>
+</g>
+</svg>

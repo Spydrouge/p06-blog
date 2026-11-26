@@ -98,6 +98,9 @@ const publishedAssets = [
   ['published/reports/hunyuan-output-side.png', 'hunyuan-output-side.png'],
   ['published/reports/trigonometry-building.svg', 'trigonometry-building.svg'],
   ['published/reports/trigonometry-mast.svg', 'trigonometry-mast.svg'],
+  ['published/reports/pythagorean-dissection.svg', 'pythagorean-dissection.svg'],
+  ['published/reports/pythagorean-angle-closeup.svg', 'pythagorean-angle-closeup.svg'],
+  ['published/reports/pythagorean-area-model.svg', 'pythagorean-area-model.svg'],
   ['published/styles/site.css', 'site.css'],
 ];
 await Promise.all(publishedAssets.map(([source, output]) =>
