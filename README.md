@@ -27,6 +27,8 @@ The full report list and content remain readable without JavaScript. If the full
 
 Each report ends with up to three other reports, chosen by shared categories and then recency. These links and section contents work without JavaScript.
 
+The optional **Page view metric** and **Reader comments** run on report pages. See the [reader features setup guide](services/comments/README.md) for analytics configuration, deploying the inbox, and approving submissions.
+
 `feed.xml` is an Atom feed with the complete published reports. Feed readers can discover it automatically or use the **Subscribe via Atom** footer link. Set `SITE_URL` when building for another host; its default is the journal's GitHub Pages address. Ordinary site navigation and assets continue to use relative paths.
 
 ## Write a report

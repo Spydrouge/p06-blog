@@ -1,0 +1,24 @@
+name = "p06-journal-comments"
+main = "worker.mjs"
+compatibility_date = "2026-12-03"
+compatibility_flags = ["nodejs_compat"]
+preview_urls = false
+
+[vars]
+JOURNAL_URL = "https://spydrouge.github.io/p06-blog/"
+ACCEPT_SUBMISSIONS = "false"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "p06-journal-comments"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[[ratelimits]]
+name = "SUBMISSION_LIMIT"
+namespace_id = "60600"
+simple = { limit = 5, period = 60 }
+
+[[ratelimits]]
+name = "LOGIN_LIMIT"
+namespace_id = "60601"
+simple = { limit = 8, period = 60 }

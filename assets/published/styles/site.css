@@ -435,6 +435,30 @@ img { max-width: 100%; height: auto; }
 .desk-button:hover { border-color: var(--ink); }
 .article-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; margin-top: 1.25rem; }
 .reading-estimate { color: var(--muted); font-size: .88rem; }
+.page-view-metric { display: flex; gap: .55rem; color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.page-view-metric span { color: var(--ink); font-weight: 650; }
+.report-comments { margin-bottom: 3rem; padding-top: 2rem; border-top: 2px solid var(--ink); }
+.report-comments h2 { margin: 0 0 1rem; font: 600 clamp(1.8rem, 4vw, 2.5rem)/1.1 var(--display); }
+.reader-comment-list { padding: 0; list-style: none; }
+.reader-comment-list li { padding-block: 1rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.reader-comment-list time { margin-inline-start: .75rem; color: var(--muted); font-size: .8rem; }
+.reader-comment-list p { margin: .45rem 0 0; white-space: pre-wrap; }
+.report-comments form { max-width: 34rem; }
+.report-comments label { display: block; margin-top: 1rem; font-weight: 650; }
+.report-comments label span, #comment-review-note { color: var(--muted); font-size: .85rem; font-weight: 400; }
+.report-comments input, .report-comments textarea {
+  display: block;
+  width: 100%;
+  margin-top: .4rem;
+  padding: .65rem;
+  border: 1px solid var(--muted);
+  color: var(--ink);
+  background: var(--paper);
+  font: inherit;
+  font-weight: 400;
+}
+.report-comments textarea { resize: vertical; }
+.report-comments button:disabled { opacity: .7; cursor: wait; }
 .report-contents { margin-top: 1.5rem; border-block: 1px solid var(--line); }
 .report-contents summary { padding-block: 1rem; cursor: pointer; font-size: .95rem; font-weight: 650; }
 .report-contents summary span { margin-left: .75rem; color: var(--muted); font-size: .8rem; font-weight: 450; }
@@ -492,7 +516,7 @@ img { max-width: 100%; height: auto; }
 
 @media print {
   :root[data-reading-theme="night"] { --ink: #191b1e; --paper: #fff; --muted: #55585e; --accent: #a82322; --line: #cccac1; }
-  .masthead, .footer, .skip, .article-tools, .report-contents, .desk-toast, .more-reports { display: none; }
+  .masthead, .footer, .skip, .article-tools, .report-contents, .desk-toast, .more-reports, .report-comments, .page-view-metric { display: none; }
   body { background: #fff; color: #000; }
   .reading-width { width: 100%; }
   .article-head { padding-block: 1rem; border-top: 0; }

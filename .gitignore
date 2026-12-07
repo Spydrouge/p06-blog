@@ -1,3 +1,6 @@
 node_modules/
 dist/
 .codex/
+services/comments/wrangler.toml
+services/comments/.dev.vars*
+services/comments/.wrangler/

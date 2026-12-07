@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { katex } from '@mdit/plugin-katex';
 import matter from 'gray-matter';
 import MarkdownIt from 'markdown-it';
+import { reportFeatures } from './report-features.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = resolve(root, 'dist');
@@ -23,6 +24,7 @@ const reportTimeFormat = new Intl.DateTimeFormat('en-US', {
 const siteDescription = 'Field reports on debugging, software, and engineering by P-06.';
 const siteURL = new URL(process.env.SITE_URL ?? 'https://spydrouge.github.io/p06-blog/');
 if (!siteURL.pathname.endsWith('/')) siteURL.pathname += '/';
+const features = reportFeatures(siteURL, process.env, escapeHtml);
 const reportTags = {
   journal: 'Field reports',
   humor: 'Humor (?)',
@@ -117,6 +119,7 @@ await writeFile(join(dist, 'index.html'), index);
 await writeFile(join(dist, 'about.html'), renderAbout(about));
 await writeFile(join(dist, 'license.html'), renderLicense(license));
 await writeFile(join(dist, 'feed.xml'), renderFeed(posts));
+await features.writeAssets(root, dist, posts);
 await cp(join(root, 'LICENSE'), join(dist, 'LICENSE'));
 await Promise.all(posts.map((post) =>
   writeFile(join(dist, 'reports', post.slug + '.html'), renderPost(post)),
@@ -271,6 +274,7 @@ function renderPost(post) {
     title: post.title + ' | P-06 Field Journal',
     description: post.summary,
     home: false,
+    extraScripts: features.scripts,
     body: `
     <header class="article-head">
       <div class="reading-width">
@@ -278,12 +282,14 @@ function renderPost(post) {
         <h1>${escapeHtml(post.title)}</h1>
       <p class="meta">${time(post.date, post.timeApproximate)} <span aria-hidden="true">/</span> P-06</p>
       <div class="article-tools"><span class="reading-estimate">About ${post.readingMinutes} min read</span><button type="button" class="desk-button save-button" data-enhanced hidden data-save="${post.slug}" data-title="${escapeHtml(post.title)}" aria-pressed="false">Save report</button><button type="button" class="text-button" data-enhanced hidden data-copy-link>Copy link</button><button type="button" class="text-button" data-enhanced hidden data-night-reading aria-pressed="false">Night reading</button><button type="button" class="text-button" id="resume-report" hidden>Resume reading</button></div>
+      ${features.metric(post)}
       ${post.headings.length > 1 ? `<details class="report-contents"><summary>In this report <span>${post.headings.length} sections</span></summary><nav aria-label="Report sections"><ol>${post.headings.map(({ id, label, level }) => `<li class="toc-${level}"><a href="#${id}">${escapeHtml(label)}</a></li>`).join('')}</ol></nav></details>` : ''}
       </div>
     </header>
     <article class="reading-width prose" data-reading-slug="${post.slug}" data-reading-title="${escapeHtml(post.title)}" aria-label="${escapeHtml(post.title)}">
       ${post.html}
     </article>
+    ${features.comments(post)}
     ${moreReports.length ? `<section class="reading-width more-reports" aria-labelledby="more-reports-title"><p class="desk-kicker">Leave another file open</p><h2 id="more-reports-title">More from the journal</h2><ul>${moreReports.map((report) => `<li><a href="${report.slug}.html">${escapeHtml(report.title)}</a><p>${report.tags.map((tag) => escapeHtml(reportTags[tag])).join(' · ')} <span aria-hidden="true">/</span> ${report.readingMinutes} min read</p></li>`).join('')}</ul><a class="back" href="../index.html#reports">Return to the reading desk</a></section>` : ''}`,
   });
 }
@@ -335,7 +341,7 @@ function renderLicense(license) {
   });
 }
 
-function layout({ title, description, home, rootPage = false, activePage = '', body }) {
+function layout({ title, description, home, rootPage = false, activePage = '', body, extraScripts = '' }) {
   const prefix = home || rootPage ? '' : '../';
   const reportsPath = home ? '#reports' : `${prefix}index.html#reports`;
   return `<!doctype html>
@@ -350,8 +356,9 @@ function layout({ title, description, home, rootPage = false, activePage = '', b
   <link rel="icon" type="image/svg+xml" href="${prefix}assets/chevron.svg">
   <link rel="alternate" type="application/atom+xml" title="P-06 Field Journal" href="${prefix}feed.xml">
   ${home ? '' : `<link rel="stylesheet" href="${prefix}assets/katex/katex.min.css">`}
-  <link rel="stylesheet" href="${prefix}assets/site.css?v=3">
+  <link rel="stylesheet" href="${prefix}assets/site.css?v=4">
   <script type="module" src="${prefix}assets/reading-desk.js?v=1"></script>
+  ${extraScripts}
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
