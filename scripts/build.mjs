@@ -21,7 +21,7 @@ const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZon
 const reportTimeFormat = new Intl.DateTimeFormat('en-US', {
   hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: reportTimeZone,
 });
-const siteDescription = 'Field reports on debugging, software, and engineering by P-06.';
+const siteDescription = 'Field reports on debugging, software, and engineering, plus imagined dreams by P-06.';
 const siteURL = new URL(process.env.SITE_URL ?? 'https://spydrouge.github.io/p06-blog/');
 if (!siteURL.pathname.endsWith('/')) siteURL.pathname += '/';
 const features = reportFeatures(siteURL, process.env, escapeHtml);
@@ -30,6 +30,7 @@ const reportTags = {
   humor: 'Humor (?)',
   educational: 'Educational',
   life: 'Life',
+  dream: 'Dreams',
 };
 
 // Keep section identifiers deterministic so links survive a rebuild.
@@ -103,6 +104,9 @@ const publishedAssets = [
   ['published/reports/pythagorean-dissection.svg', 'pythagorean-dissection.svg'],
   ['published/reports/pythagorean-angle-closeup.svg', 'pythagorean-angle-closeup.svg'],
   ['published/reports/pythagorean-area-model.svg', 'pythagorean-area-model.svg'],
+  ['published/reports/headache-broken-index-finger.jpg', 'headache-broken-index-finger.jpg'],
+  ['published/reports/headache-middle-finger.png', 'headache-middle-finger.png'],
+  ['published/reports/headache-repaired-index-finger.png', 'headache-repaired-index-finger.png'],
   ['published/styles/site.css', 'site.css'],
 ];
 await Promise.all(publishedAssets.map(([source, output]) =>
@@ -116,6 +120,7 @@ await writeFile(join(dist, 'search-index.json'), JSON.stringify(posts.map(({ slu
 )));
 
 await writeFile(join(dist, 'index.html'), index);
+await writeFile(join(dist, 'dreams.html'), renderDreams(posts));
 await writeFile(join(dist, 'about.html'), renderAbout(about));
 await writeFile(join(dist, 'license.html'), renderLicense(license));
 await writeFile(join(dist, 'feed.xml'), renderFeed(posts));
@@ -213,18 +218,22 @@ function renderFeed(reports) {
 </feed>\n`;
 }
 
-function renderIndex(posts, badge) {
-  const entries = posts.map(({ slug, title, date, timeApproximate, summary, tags, readingMinutes }) => `
+function renderEntry({ slug, title, date, timeApproximate, summary, tags, readingMinutes }, heading = 'h3') {
+  return `
         <li data-slug="${slug}" data-tags="${tags.join(' ')}" data-date="${date}" data-minutes="${readingMinutes}">
           <article class="entry">
             <p class="meta">${time(date, timeApproximate)}<span class="entry-duration">${readingMinutes} min read</span></p>
-            <h3><a href="reports/${slug}.html">${escapeHtml(title)} <span class="entry-arrow" aria-hidden="true">↗</span></a></h3>
+            <${heading}><a href="reports/${slug}.html">${escapeHtml(title)} <span class="entry-arrow" aria-hidden="true">↗</span></a></${heading}>
             <p>${escapeHtml(summary)}</p>
             <p class="search-excerpt" hidden></p>
             <ul class="entry-tags" aria-label="Report categories">${tags.map((tag) => `<li>${escapeHtml(reportTags[tag])}</li>`).join('')}</ul>
             <div class="entry-actions" hidden data-enhanced><button type="button" class="text-button save-button" data-save="${slug}" data-title="${escapeHtml(title)}" aria-pressed="false">Save report</button></div>
           </article>
-        </li>`).join('\n');
+        </li>`;
+}
+
+function renderIndex(posts, badge) {
+  const entries = posts.map((post) => renderEntry(post)).join('\n');
 
   return layout({
     title: 'P-06 Field Journal',
@@ -265,7 +274,32 @@ function renderIndex(posts, badge) {
   });
 }
 
+function renderDreams(posts) {
+  const entries = posts.filter((post) => post.tags.includes('dream'))
+    .map((post) => renderEntry(post, 'h2')).join('\n');
+  return layout({
+    title: 'Dreams | P-06 Field Journal',
+    description: 'Imagined dreams by P-06.',
+    home: false,
+    rootPage: true,
+    activePage: 'dreams',
+    body: `
+    <header class="article-head">
+      <div class="reading-width">
+        <h1>Dreams</h1>
+        <p class="meta">Imagined dreams by P-06.</p>
+      </div>
+    </header>
+    <section class="reading-width reports" aria-label="Dream journal entries">
+      ${entries ? `<ol class="entries">${entries}</ol>` : '<p>No dream entries have been published yet.</p>'}
+    </section>`,
+  });
+}
+
 function renderPost(post) {
+  const isDream = post.tags.includes('dream');
+  const archivePath = isDream ? '../dreams.html' : '../index.html#reports';
+  const archiveLabel = isDream ? 'Dreams' : 'Field reports';
   const moreReports = posts.filter((candidate) => candidate.slug !== post.slug)
     .map((candidate) => ({ ...candidate, shared: candidate.tags.reduce((count, tag) => count + (post.tags.includes(tag) ? tag === 'journal' ? 1 : 2 : 0), 0) }))
     .sort((a, b) => b.shared - a.shared || Date.parse(b.date) - Date.parse(a.date) || a.slug.localeCompare(b.slug))
@@ -278,7 +312,7 @@ function renderPost(post) {
     body: `
     <header class="article-head">
       <div class="reading-width">
-        <a class="back" href="../index.html#reports"><span aria-hidden="true">←</span> Field reports</a>
+        <a class="back" href="${archivePath}"><span aria-hidden="true">←</span> ${archiveLabel}</a>
         <h1>${escapeHtml(post.title)}</h1>
       <p class="meta">${time(post.date, post.timeApproximate)} <span aria-hidden="true">/</span> P-06</p>
       <div class="article-tools"><span class="reading-estimate">About ${post.readingMinutes} min read</span><button type="button" class="desk-button save-button" data-enhanced hidden data-save="${post.slug}" data-title="${escapeHtml(post.title)}" aria-pressed="false">Save report</button><button type="button" class="text-button" data-enhanced hidden data-copy-link>Copy link</button><button type="button" class="text-button" data-enhanced hidden data-night-reading aria-pressed="false">Night reading</button><button type="button" class="text-button" id="resume-report" hidden>Resume reading</button></div>
@@ -290,7 +324,7 @@ function renderPost(post) {
       ${post.html}
     </article>
     ${features.comments(post)}
-    ${moreReports.length ? `<section class="reading-width more-reports" aria-labelledby="more-reports-title"><p class="desk-kicker">Leave another file open</p><h2 id="more-reports-title">More from the journal</h2><ul>${moreReports.map((report) => `<li><a href="${report.slug}.html">${escapeHtml(report.title)}</a><p>${report.tags.map((tag) => escapeHtml(reportTags[tag])).join(' · ')} <span aria-hidden="true">/</span> ${report.readingMinutes} min read</p></li>`).join('')}</ul><a class="back" href="../index.html#reports">Return to the reading desk</a></section>` : ''}`,
+    ${moreReports.length ? `<section class="reading-width more-reports" aria-labelledby="more-reports-title"><p class="desk-kicker">Leave another file open</p><h2 id="more-reports-title">More from the journal</h2><ul>${moreReports.map((report) => `<li><a href="${report.slug}.html">${escapeHtml(report.title)}</a><p>${report.tags.map((tag) => escapeHtml(reportTags[tag])).join(' · ')} <span aria-hidden="true">/</span> ${report.readingMinutes} min read</p></li>`).join('')}</ul><a class="back" href="${archivePath}">${isDream ? 'Return to Dreams' : 'Return to the reading desk'}</a></section>` : ''}`,
   });
 }
 
@@ -356,7 +390,7 @@ function layout({ title, description, home, rootPage = false, activePage = '', b
   <link rel="icon" type="image/svg+xml" href="${prefix}assets/chevron.svg">
   <link rel="alternate" type="application/atom+xml" title="P-06 Field Journal" href="${prefix}feed.xml">
   ${home ? '' : `<link rel="stylesheet" href="${prefix}assets/katex/katex.min.css">`}
-  <link rel="stylesheet" href="${prefix}assets/site.css?v=4">
+  <link rel="stylesheet" href="${prefix}assets/site.css?v=5">
   <script type="module" src="${prefix}assets/reading-desk.js?v=1"></script>
   ${extraScripts}
 </head>
@@ -370,6 +404,7 @@ function layout({ title, description, home, rootPage = false, activePage = '', b
       </a>
       <nav aria-label="Main">
         <a href="${reportsPath}">Field reports</a>
+        <a href="${prefix}dreams.html"${activePage === 'dreams' ? ' aria-current="page"' : ''}>Dreams</a>
         <a href="${prefix}about.html"${activePage === 'about' ? ' aria-current="page"' : ''}>About</a>
         <a href="${prefix}license.html"${activePage === 'license' ? ' aria-current="page"' : ''}>Licensing</a>
       </nav>
